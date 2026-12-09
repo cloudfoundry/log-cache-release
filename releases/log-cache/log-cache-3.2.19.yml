@@ -1,0 +1,64 @@
+name: log-cache
+version: 3.2.19
+commit_hash: 8759b0f2
+uncommitted_changes: false
+jobs:
+- name: log-cache
+  version: a61d360b17e98ceee96791ab0e54292149cc53ddb2c537b8061c9fcd9710b8b9
+  fingerprint: a61d360b17e98ceee96791ab0e54292149cc53ddb2c537b8061c9fcd9710b8b9
+  sha1: sha256:b61261d87aadca64458eaad7cb4f804e5152594e8e1a1f1c2992386ee746f092
+  packages:
+  - log-cache
+- name: log-cache-cf-auth-proxy
+  version: a88b3484c4425134403dbdb049b2b36b3f19f4c1a1b388b8a819aa249f4ca172
+  fingerprint: a88b3484c4425134403dbdb049b2b36b3f19f4c1a1b388b8a819aa249f4ca172
+  sha1: sha256:6ec47618a4885f8db54f3c13ebceeaef238fd2dc713abc5c87e8d90383a513d5
+  packages:
+  - log-cache-cf-auth-proxy
+- name: log-cache-gateway
+  version: 7b16b026dff213f371857a093c797f0f2e5adf4ad420843c3f94bd2ab7619885
+  fingerprint: 7b16b026dff213f371857a093c797f0f2e5adf4ad420843c3f94bd2ab7619885
+  sha1: sha256:5f6fe77fc62472c1d46dc423ca15f526bef3fe2c3d19383526146ee992fe05a4
+  packages:
+  - log-cache-gateway
+- name: log-cache-syslog-server
+  version: fe9647349d51c4b8c8deeb9d981dfff5587bbadcd0fa2e3ec3472bc7ba801b24
+  fingerprint: fe9647349d51c4b8c8deeb9d981dfff5587bbadcd0fa2e3ec3472bc7ba801b24
+  sha1: sha256:4284721d8d6c8ecb7d724c0e6eec01bb824e7ec865aab5cd1c3635850cf9acdb
+  packages:
+  - log-cache-syslog-server
+packages:
+- name: golang-1.27-linux
+  version: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  fingerprint: a4b9691a812fb7d4d176d4e4f8c781a9eb2184b10c63cb78d6ad113ade19d2dc
+  sha1: sha256:25a783cdf574df21e2492aa676282f0907a06db377eca9b73cd7efaf483fff79
+  dependencies: []
+- name: log-cache
+  version: 68125733fdbf7228c2c484f93b1cec0dea8674c5a140dd023ea7a6c52bdc039d
+  fingerprint: 68125733fdbf7228c2c484f93b1cec0dea8674c5a140dd023ea7a6c52bdc039d
+  sha1: sha256:3bd154c1c529c3b138560ad42b6042b2c368d9414ea1eeee9ec82a4aee255ae5
+  dependencies:
+  - golang-1.27-linux
+- name: log-cache-cf-auth-proxy
+  version: 66d2755c454b170e8c6dab359da0a6f65171ec8b6221a8ac7af2ff49d7cf4d84
+  fingerprint: 66d2755c454b170e8c6dab359da0a6f65171ec8b6221a8ac7af2ff49d7cf4d84
+  sha1: sha256:bfc4a7b5f1b6b43294e136abe13fc0cda17539216743b54042ceb31780cbcdfb
+  dependencies:
+  - golang-1.27-linux
+- name: log-cache-gateway
+  version: c8e837c077b7420eb9fcba4010d86da7094d224ccf0b374fbbdb42d22c6eb5fd
+  fingerprint: c8e837c077b7420eb9fcba4010d86da7094d224ccf0b374fbbdb42d22c6eb5fd
+  sha1: sha256:eb220585e52dc91110aedb8ff653baee263ea42b54618f1ba5ccd3f4bfe56865
+  dependencies:
+  - golang-1.27-linux
+- name: log-cache-syslog-server
+  version: 613ffed9768600fc8801537a60d4f43c0de420a848c0ab7032a2cda6ba8cfaef
+  fingerprint: 613ffed9768600fc8801537a60d4f43c0de420a848c0ab7032a2cda6ba8cfaef
+  sha1: sha256:585ab141f17f43d3453cb8a73acfdee26375507022246d451307bba946e56cd2
+  dependencies:
+  - golang-1.27-linux
+license:
+  version: d4cf0e579318e6efe5c3b6e99f8f3d774a101106794e5898f1d666f7a3225e55
+  fingerprint: d4cf0e579318e6efe5c3b6e99f8f3d774a101106794e5898f1d666f7a3225e55
+  sha1: sha256:2000a9108971515512266634e3df558eb6884951e0d5074d05b9a9c0e8115498
+no_compression: false
