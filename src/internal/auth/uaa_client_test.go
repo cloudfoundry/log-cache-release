@@ -55,7 +55,7 @@ var _ = Describe("UAAClient", func() {
 
 			_, err := tc.uaaClient.Read(withBearer(token))
 			Expect(err).To(HaveOccurred())
-			Expect(err.Error()).To(Equal("failed to decode token: unsupported algorithm: none"))
+			Expect(err.Error()).To(And(HavePrefix("failed to decode token:"), ContainSubstring("none")))
 		})
 
 		It("rejects HS256 JWTs when UAA only published an RSA key for that kid (algorithm confusion)", func() {
@@ -662,10 +662,10 @@ func (tc *UAATestContext) CreateSignedTokenUsingPrivateKey(payload string, token
 }
 
 func (tc *UAATestContext) CreateUnsignedToken(payload string) string {
-	token, err := jose.Sign(payload, jose.NONE, nil)
-	Expect(err).ToNot(HaveOccurred())
-
-	return token
+	// jose2go no longer supports signing with alg "none", so build the token by hand.
+	enc := base64.RawURLEncoding
+	header := enc.EncodeToString([]byte(`{"alg":"none","typ":"JWT"}`))
+	return header + "." + enc.EncodeToString([]byte(payload)) + "."
 }
 
 type spyHTTPClient struct {
