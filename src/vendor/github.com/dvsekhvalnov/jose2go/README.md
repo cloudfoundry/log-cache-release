@@ -12,9 +12,18 @@ Extensively unit tested and cross tested (100+ tests) for compatibility with [jo
 
 
 ## Status
-Used in production. GA ready. Current version is 1.12.
+Used in production. GA ready. Current version is 1.13.
 
 ## Important
+v1.16 [AesCbcHmac.Decrypt not validating IV length](https://github.com/dvsekhvalnov/jose2go/security/advisories/GHSA-5w9c-c5p5-hx3x)
+
+v1.15 [RSA1_5 key unwrap distinguishes padding failures from later decrypt errors (Bleichenbacher oracle)](https://github.com/dvsekhvalnov/jose2go/security/advisories/GHSA-mr3c-4mxx-v4c8)
+
+v1.14 `Plaintext` signing algorithm made opt-in and no longer registered by default. If you need one by some reason, must explicitly allow it:
+```go
+	jose.RegisterJws(new(jose.Plaintext))
+
+```
 v1.13 [jose.Enc() key-callback helper panics on a 3-part JWS token](https://github.com/dvsekhvalnov/jose2go/security/advisories/GHSA-84m4-fx54-2xwf)
 
 v1.12 [Zero-padded ECDH-ES epk.x selects a wrong curve and crashes Decode](https://github.com/dvsekhvalnov/jose2go/security/advisories/GHSA-43qx-4w4f-26x2)
@@ -112,7 +121,6 @@ import (
 
 ## Usage
 #### Creating Plaintext (unprotected) Tokens
-
 ```Go
 package main
 
@@ -122,15 +130,17 @@ import (
 )
 
 func main() {
+    // starting v1.14 must be enabled explicitly before usage
+    jose.RegisterJws(new(jose.Plaintext))
 
-	payload :=  `{"hello": "world"}`
+    payload :=  `{"hello": "world"}`
 
-	token,err := jose.Sign(payload,jose.NONE, nil)
+    token,err := jose.Sign(payload,jose.NONE, nil)
 
-	if(err==nil) {
-		//go use token
-		fmt.Printf("\nPlaintext = %v\n",token)
-	}
+    if(err==nil) {
+        //go use token
+        fmt.Printf("\nPlaintext = %v\n",token)
+    }
 }
 ```
 

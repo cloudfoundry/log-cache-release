@@ -60,7 +60,7 @@ github.com/cespare/xxhash/v2
 ## explicit; go 1.26.11
 github.com/cloudfoundry/gosigar
 github.com/cloudfoundry/gosigar/sys/windows
-# github.com/dvsekhvalnov/jose2go v1.13.0
+# github.com/dvsekhvalnov/jose2go v1.16.0
 ## explicit; go 1.15
 github.com/dvsekhvalnov/jose2go
 github.com/dvsekhvalnov/jose2go/aes
