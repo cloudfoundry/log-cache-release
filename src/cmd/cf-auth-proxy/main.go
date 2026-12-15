@@ -192,7 +192,7 @@ func buildUAAClient(cfg *Config, loggr *log.Logger) *http.Client {
 	if err != nil {
 		panic(err)
 	}
-	tlsConfig.InsecureSkipVerify = cfg.SkipCertVerify
+	tlsConfig.InsecureSkipVerify = cfg.SkipCertVerify //nolint:gosec  //not default config, but available and valid
 
 	uaaClient.Transport = &http.Transport{
 		TLSHandshakeTimeout: 10 * time.Second,
@@ -221,7 +221,7 @@ func buildCAPIClient(cfg *Config, loggr *log.Logger) *http.Client {
 	if err != nil {
 		panic(err)
 	}
-	tlsConfig.InsecureSkipVerify = cfg.SkipCertVerify
+	tlsConfig.InsecureSkipVerify = cfg.SkipCertVerify //nolint:gosec  //not default config, but available and valid
 
 	capiClient.Transport = &http.Transport{
 		TLSHandshakeTimeout: 10 * time.Second,
