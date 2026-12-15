@@ -118,7 +118,7 @@ var _ = Describe("LogCache", func() {
 			cache, _, _, tlsConfig := tlsLogCacheTestSetup()
 			defer cache.Close()
 			clientTlsConfig := tlsConfig.Clone()
-			clientTlsConfig.MaxVersion = tls.VersionTLS12
+			clientTlsConfig.MaxVersion = tls.VersionTLS12 //nolint:gosec
 			clientTlsConfig.CipherSuites = []uint16{clientCipherSuite}
 
 			insecureConn, err := grpc.NewClient(

@@ -81,7 +81,7 @@ var _ = Describe("Server", func() {
 			opt := tlsconfig.WithIdentityFromFile(testing.LogCacheTestCerts.Cert("log-cache"), testing.LogCacheTestCerts.Key("log-cache"))
 			cfg, err := tlsconfig.Build(opt).Client()
 			Expect(err).NotTo(HaveOccurred())
-			cfg.InsecureSkipVerify = true
+			cfg.InsecureSkipVerify = true //nolint:gosec
 			Eventually(func() error {
 				var err error
 				clientConn, err = tls.DialWithDialer(&net.Dialer{Timeout: time.Second}, "tcp", fmt.Sprintf("127.0.0.1:%d", serverPort), cfg)
